@@ -71,49 +71,6 @@ h1,h2,h3{font-weight:400}
 section{position:relative}
 .rule{height:1px;background:var(--line);width:100%}
 
-/* ---------- preloader ---------- */
-#pre{
-  position:fixed;inset:0;z-index:9500;background:var(--bg);
-  display:flex;align-items:flex-end;justify-content:space-between;
-  padding:clamp(20px,5vw,54px);
-  transition:transform 1s var(--ease);
-  overflow:hidden;
-}
-#pre.done{transform:translateY(-101%)}
-#pre::before,#pre::after{
-  content:"";position:absolute;z-index:0;border-radius:50%;filter:blur(90px);
-  opacity:.32;pointer-events:none;
-  animation:preFloat 7s ease-in-out infinite;
-}
-#pre::before{width:38vw;height:38vw;top:-14vw;left:-8vw;background:radial-gradient(circle,var(--acc),transparent 70%)}
-#pre::after{width:34vw;height:34vw;bottom:-16vw;right:-6vw;background:radial-gradient(circle,var(--acc2),transparent 70%);animation-delay:1.4s;animation-direction:reverse}
-@keyframes preFloat{
-  0%,100%{transform:translate(0,0) scale(1)}
-  50%{transform:translate(4vw,-3vw) scale(1.18)}
-}
-#pre .pname{
-  font-size:clamp(46px,13vw,150px);position:relative;z-index:1;
-  display:flex;overflow:hidden;
-}
-#pre .pname span{display:inline-block;transform:translateY(115%);opacity:0;animation:preLetter .85s var(--ease) forwards;animation-delay:calc(var(--i,0) * 55ms)}
-@keyframes preLetter{to{transform:translateY(0);opacity:1}}
-#pre .pnum{
-  font-family:Anton,sans-serif;font-size:clamp(28px,6vw,64px);color:var(--acc);
-  position:relative;z-index:1;display:flex;align-items:center;gap:14px;
-}
-#pre .pring{
-  width:.62em;height:.62em;border-radius:50%;flex:none;
-  border:2px solid rgba(255,77,18,.25);border-top-color:var(--acc);
-  animation:preSpin .9s linear infinite;
-}
-@keyframes preSpin{to{transform:rotate(360deg)}}
-#pre .pbar{
-  position:absolute;left:0;bottom:0;height:2px;width:0;z-index:1;
-  background:linear-gradient(90deg,var(--acc),var(--acc2));
-  box-shadow:0 0 14px 1px var(--acc);
-  transition:width .12s linear;
-}
-
 /* ---------- cursor ---------- */
 .cur,.curdot{position:fixed;top:0;left:0;z-index:9200;pointer-events:none;border-radius:999px;mix-blend-mode:difference}
 .cur{width:38px;height:38px;border:1px solid #fff;margin:-19px 0 0 -19px;transition:width .3s,height .3s,margin .3s,opacity .3s}
@@ -417,14 +374,6 @@ footer a:hover{color:var(--acc)}
 </style>
 </head>
 <body>
-<!-- preloader -->
-<div id="pre">
-<div aria-label="IBRAHIM." class="display pname">
-<span style="--i:0">I</span><span style="--i:1">B</span><span style="--i:2">R</span><span style="--i:3">A</span><span style="--i:4">H</span><span style="--i:5">I</span><span style="--i:6">M</span><span style="--i:7;color:var(--acc)">.</span>
-</div>
-<div class="pnum"><span aria-hidden="true" class="pring"></span><span id="preNum">00</span></div>
-<div class="pbar" id="preBar"></div>
-</div>
 <div aria-hidden="true" class="cur" id="cur"></div>
 <div aria-hidden="true" class="curdot" id="curdot"></div>
 <div aria-hidden="true" id="prog"></div>
@@ -793,18 +742,9 @@ footer a:hover{color:var(--acc)}
   "use strict";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- preloader ---------- */
-  var pre=document.getElementById("pre"),pnum=document.getElementById("preNum"),pbar=document.getElementById("preBar");
+  /* ---------- hero intro (no splash/preloader) ---------- */
   function start(){ document.body.classList.add("go"); }
-  if(reduce){ pre.style.display="none"; start(); }
-  else{
-    var n=0,t=setInterval(function(){
-      n+=Math.random()*11+4; if(n>100)n=100;
-      pnum.textContent=(n<10?"0":"")+Math.floor(n);
-      pbar.style.width=n+"%";
-      if(n>=100){ clearInterval(t); setTimeout(function(){ pre.classList.add("done"); start(); },320); }
-    },95);
-  }
+  start();
 
   /* ---------- cursor ---------- */
   var cur=document.getElementById("cur"),dot=document.getElementById("curdot"),cx=0,cy=0,tx=0,ty=0;
